@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'sha384-YKqVaTxQQwSMl2TFG9F1FBrSDhdIv6IOOYKU+nBBHV8osfGUoSSHlR7uRF80wPz+' 'sha384-e9Wg4KM8dPeKX4HcwhATO2GzP/PF+Z61Z3Zh+Y4F6yQqbLJp0/Wqc591I9g2gN3m' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none';"
+        />
+        <meta
+            name="description"
+            content="Security verification — confirm you are human to proceed."
+        />
+        <title>Just a moment...</title>
+        <link rel="stylesheet" href="static/index.css" />
+    </head>
+    <body>
+        <div id="main-content" class="hidden">
+            <!-- Banner -->
+            <header id="banner">
+                <div class="banner-inner">
+                    <div class="banner-icon">
+                        <img
+                            id="banner-icon"
+                            src="static/images/icon.png"
+                            alt="logo"
+                        />
+                    </div>
+                    <h1 class="banner-site"></h1>
+                </div>
+            </header>
+
+            <!-- Primary message -->
+            <h2 id="primary-message"></h2>
+
+            <!-- Turnstile widget -->
+            <div id="widget">
+                <!-- State: loading -->
+                <div id="widget-loading" class="widget-state">
+                    <div class="spinner"></div>
+                    <span>Verifying...</span>
+                </div>
+                <!-- State: checkbox -->
+                <div id="widget-checkbox" class="widget-state hidden">
+                    <label id="checkbox-label">
+                        <span class="cb-box"
+                            ><span class="cb-check"></span
+                        ></span>
+                        <span class="cb-text">Verify you are human</span>
+                    </label>
+                </div>
+                <!-- State: success -->
+                <div id="widget-success" class="widget-state hidden">
+                    <span class="success-check">✓</span>
+                    <span>Success!</span>
+                </div>
+                <img
+                    id="widget-logo"
+                    src="static/images/captcha-icon.png"
+                    alt="widget-logo"
+                />
+            </div>
+
+            <!-- Puzzle container (hidden initially) -->
+            <div id="puzzle-container" class="hidden">
+                <div id="puzzle-status-bar" class="hidden"></div>
+                <div id="puzzle-top-bar"></div>
+                <div id="puzzle-area"></div>
+                <div id="puzzle-bottom-bar">
+                    <button id="btn-reset" type="button">Reset</button>
+                    <button id="btn-verify" type="button">
+                        <span id="verify-text">Verify</span>
+                        <span
+                            id="verify-spinner"
+                            class="btn-spinner hidden"
+                        ></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Secondary message -->
+            <p id="secondary-message"></p>
+        </div>
+
+        <!-- Footer -->
+        <footer id="page-footer" class="hidden">
+            <div id="footer-inner">
+                <span id="ray-id">Ray ID: <code id="ray-id-value"></code></span>
+                <a href="#" id="about-link">About</a>
+                <a href="#" id="privacy-link">Privacy</a>
+            </div>
+        </footer>
+
+        <!-- Credits dialog -->
+        <dialog id="credits-dialog">
+            <h2>About</h2>
+            <h3>Open Source Licenses</h3>
+            <ul id="credits-licenses">
+                <li>
+                    <a
+                        href="https://github.com/wasm-bindgen/wasm-bindgen/blob/main/LICENSE-MIT"
+                        target="_blank"
+                        rel="noopener"
+                        >wasm-bindgen — MIT/Apache-2.0</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://github.com/RustCrypto/password-hashes/blob/master/argon2/LICENSE-MIT"
+                        target="_blank"
+                        rel="noopener"
+                        >RustCrypto: Argon2 — MIT/Apache-2.0</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://github.com/RustCrypto/AEADs/blob/master/chacha20poly1305/LICENSE-MIT"
+                        target="_blank"
+                        rel="noopener"
+                        >RustCrypto: ChaCha20Poly1305 — MIT/Apache-2.0</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://github.com/marshallpierce/rust-base64/blob/master/LICENSE-MIT"
+                        target="_blank"
+                        rel="noopener"
+                        >rust-base64 — MIT/Apache-2.0</a
+                    >
+                </li>
+            </ul>
+            <form method="dialog"><button type="submit">Close</button></form>
+        </dialog>
+
+        <!-- Privacy dialog -->
+        <dialog id="privacy-dialog">
+            <h2>Privacy</h2>
+            <h3>Data Stored on Your Device</h3>
+            <p>
+                This site uses your browser's local storage, which is strictly
+                necessary for it to function. No personal data is collected, and
+                no data is used for tracking, analytics, or advertising
+                purposes. All data remains in your browser and is never sent to
+                any server. You may delete the data at any time by clearing your
+                browser's site data or cache, though doing so will require you
+                to refresh the page and restart the verification process.
+            </p>
+            <h3>Data Stored</h3>
+            <ul id="privacy-storage">
+                <li>
+                    <code>version</code> — Version of the site (used to reset
+                    state on updates)
+                </li>
+                <li><code>current_level</code> — Current verification level</li>
+                <li>
+                    <code>current_token</code> — Encrypted verification token
+                </li>
+            </ul>
+            <form method="dialog"><button type="submit">Close</button></form>
+        </dialog>
+
+        <noscript>
+            <div class="noscript-error">
+                JavaScript is required to use this site. Please enable
+                JavaScript in your browser settings.
+            </div>
+        </noscript>
+        <script
+            type="module"
+            src="static/index.js?v=0.7.0"
+            integrity="sha384-YKqVaTxQQwSMl2TFG9F1FBrSDhdIv6IOOYKU+nBBHV8osfGUoSSHlR7uRF80wPz+"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="modulepreload"
+            href="static/captcha.js?v=0.7.0"
+            integrity="sha384-e9Wg4KM8dPeKX4HcwhATO2GzP/PF+Z61Z3Zh+Y4F6yQqbLJp0/Wqc591I9g2gN3m"
+            crossorigin="anonymous"
+        />
+    </body>
+</html>
