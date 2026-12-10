@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             http-equiv="Content-Security-Policy"
-            content="default-src 'none'; script-src 'sha384-YKqVaTxQQwSMl2TFG9F1FBrSDhdIv6IOOYKU+nBBHV8osfGUoSSHlR7uRF80wPz+' 'sha384-e9Wg4KM8dPeKX4HcwhATO2GzP/PF+Z61Z3Zh+Y4F6yQqbLJp0/Wqc591I9g2gN3m' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none';"
+            content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none';"
         />
         <meta
             name="description"
@@ -168,13 +168,11 @@
         <script
             type="module"
             src="static/index.js?v=0.7.0"
-            integrity="sha384-YKqVaTxQQwSMl2TFG9F1FBrSDhdIv6IOOYKU+nBBHV8osfGUoSSHlR7uRF80wPz+"
             crossorigin="anonymous"
         ></script>
         <link
             rel="modulepreload"
             href="static/captcha.js?v=0.7.0"
-            integrity="sha384-e9Wg4KM8dPeKX4HcwhATO2GzP/PF+Z61Z3Zh+Y4F6yQqbLJp0/Wqc591I9g2gN3m"
             crossorigin="anonymous"
         />
     </body>
